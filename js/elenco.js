@@ -81,6 +81,7 @@
     const q = new URLSearchParams();
     Object.entries(f).forEach(([k, v]) => { if (v && !(k === "ordina" && v === "recenti")) q.set(k, v); });
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+    window.MP.segnaMenu();
   }
 
   function daIndirizzo() {

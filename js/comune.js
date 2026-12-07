@@ -137,6 +137,20 @@
     document.body.prepend(d);
   }
 
+  // Voce attiva della barra in alto, calcolata dall'indirizzo: Usato / Nuovo / Parco auto / Car finder.
+  // La richiama anche elenco.js quando i filtri cambiano l'indirizzo.
+  function segnaMenu() {
+    const pagina = location.pathname.split("/").pop() || "index.html";
+    const cond = new URLSearchParams(location.search).get("condizione");
+    let attiva = null;
+    if (pagina === "auto.html") attiva = cond === "usato" ? "auto.html?condizione=usato" : cond === "nuovo" ? "auto.html?condizione=nuovo" : "auto.html";
+    else if (pagina === "scheda.html") attiva = "auto.html";
+    else if (pagina === "car-finder.html") attiva = "car-finder.html";
+    document.querySelectorAll(".menu a").forEach(a => {
+      if (a.getAttribute("href") === attiva) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+
   function menuMobile() {
     const btn = document.querySelector(".menu-btn");
     const nav = document.getElementById("menu");
@@ -189,6 +203,6 @@
     setTimeout(() => els.forEach(mostra), 2500);
   }
 
-  window.MP = { comparse, CFG, AUTO, esc, euro, km, nomeAuto, CONDIZIONE, sagoma, foto, card, linkWhatsApp, SAGOME };
-  document.addEventListener("DOMContentLoaded", () => { avvisoEsempio(); riempiContatti(); menuMobile(); testataScorre(); comparse(); });
+  window.MP = { comparse, segnaMenu, CFG, AUTO, esc, euro, km, nomeAuto, CONDIZIONE, sagoma, foto, card, linkWhatsApp, SAGOME };
+  document.addEventListener("DOMContentLoaded", () => { avvisoEsempio(); riempiContatti(); segnaMenu(); menuMobile(); testataScorre(); comparse(); });
 })();
