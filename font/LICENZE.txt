@@ -1,0 +1,7 @@
+Font usati dal sito, salvati qui (nessuna richiesta a Google quando si apre il sito).
+
+- Michroma (titoli) - Vernon Adams - SIL Open Font License 1.1
+- Manrope (testo) - Mikhail Sharanda - SIL Open Font License 1.1
+
+Scaricati da Google Fonts il 2026-12-06, solo i sottoinsiemi latin e latin-ext, formato woff2.
+Licenza: https://openfontlicense.org

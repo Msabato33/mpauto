@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parco auto | MP Auto</title>
+  <meta name="description" content="Tutte le auto di MP Auto: usato, nuovo e Km 0. Filtra per marca, modello, prezzo, chilometri, alimentazione e cambio.">
+  <link rel="icon" href="img/logo/favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
+  <meta name="theme-color" content="#0A0F1A">
+  <link rel="preload" href="font/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="font/michroma-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/stile.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testata">
+  <div class="contenitore">
+    <a class="logo" href="index.html"><img src="img/logo/mpauto-logo-white.svg" alt="MP Auto" width="268" height="56"></a>
+    <nav class="menu" id="menu" aria-label="Menu principale">
+      <a href="auto.html?condizione=usato">Usato</a>
+      <a href="auto.html?condizione=nuovo">Nuovo</a>
+      <a href="auto.html" aria-current="page">Parco auto</a>
+      <a href="car-finder.html">Car finder</a>
+    </nav>
+    <a class="btn btn-blu testata-cta" data-wa="Ciao MP Auto, vorrei prenotare una prova. Mi interessa: ..." href="#">Prenota <span class="lungo">una prova</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="riga riga-1" d="M3 6h18"/><path class="riga riga-2" d="M3 12h18"/><path class="riga riga-3" d="M3 18h18"/></g></svg></button>
+  </div>
+</header>
+
+<main id="contenuto">
+  <div class="pagina-testa"><div class="contenitore">
+    <h1 id="titolo-elenco">Parco auto</h1>
+    <p>Usato, nuovo e Km 0. Usa i filtri per trovare quella giusta.</p>
+  </div></div>
+
+  <div class="contenitore elenco">
+    <form class="filtri" id="filtri" aria-label="Filtri">
+      <div class="sezione-testa" style="margin:0"><h2>Filtri</h2>
+        <button class="btn btn-chiaro chiudi-filtri" type="button" id="chiudi-filtri">Mostra risultati</button></div>
+      <div class="campo"><label for="f-q">Cerca</label><input type="search" id="f-q" name="q" placeholder="es. Panda, Golf, ibrida"></div>
+      <fieldset class="scelte"><legend class="etichetta-gruppo">Condizione</legend>
+        <label><input type="radio" name="condizione" value="" checked><span>Tutte</span></label>
+        <label><input type="radio" name="condizione" value="usato"><span>Usato</span></label>
+        <label><input type="radio" name="condizione" value="km0"><span>Km 0</span></label>
+        <label><input type="radio" name="condizione" value="nuovo"><span>Nuovo</span></label>
+      </fieldset>
+      <div class="campo"><label for="f-marca">Marca</label><select id="f-marca" name="marca"></select></div>
+      <div class="campo"><label for="f-modello">Modello</label><select id="f-modello" name="modello"></select></div>
+      <div class="campo"><label for="f-tipologia">Tipologia</label><select id="f-tipologia" name="tipologia"></select></div>
+      <div class="campo"><label for="f-carburante">Alimentazione</label><select id="f-carburante" name="carburante"></select></div>
+      <div class="campo"><label for="f-cambio">Cambio</label><select id="f-cambio" name="cambio"></select></div>
+      <div class="campo"><span class="etichetta-gruppo" id="et-prezzo">Prezzo (euro)</span>
+        <div class="due"><input type="number" name="prezzoMin" min="0" step="500" placeholder="da" aria-label="Prezzo minimo">
+        <input type="number" name="prezzoMax" min="0" step="500" placeholder="a" aria-label="Prezzo massimo"></div></div>
+      <div class="campo"><label for="f-km">Chilometri massimi</label><select id="f-km" name="kmMax">
+        <option value="">Qualsiasi</option><option value="100">Fino a 100 km (Km 0 e nuovo)</option><option value="30000">Fino a 30.000 km</option>
+        <option value="60000">Fino a 60.000 km</option><option value="100000">Fino a 100.000 km</option><option value="150000">Fino a 150.000 km</option></select></div>
+      <div class="campo"><label for="f-anno">Immatricolata dal</label><select id="f-anno" name="annoMin"></select></div>
+      <button class="btn btn-chiaro" type="reset" id="azzera">Azzera filtri</button>
+    </form>
+
+    <section aria-labelledby="titolo-elenco">
+      <div class="risultati-testa">
+        <p class="conteggio" id="conteggio" aria-live="polite"></p>
+        <div class="ordina">
+          <button class="btn btn-chiaro btn-filtri" type="button" id="apri-filtri" aria-controls="filtri">Filtri</button>
+          <label for="ordina">Ordina</label>
+          <select id="ordina" name="ordina" form="filtri">
+            <option value="recenti">Ultime arrivate</option>
+            <option value="prezzo-su">Prezzo più basso</option>
+            <option value="prezzo-giu">Prezzo più alto</option>
+            <option value="km">Meno chilometri</option>
+            <option value="anno">Più recenti</option>
+          </select>
+        </div>
+      </div>
+      <div class="griglia-auto" id="risultati"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede-griglia">
+      <div><img src="img/logo/mpauto-logo-white.svg" alt="MP Auto" width="230" height="48"><p>Auto usate, nuove e Km 0.</p></div>
+      <div><h2>Auto</h2><ul><li><a href="auto.html?condizione=usato">Usato</a></li><li><a href="auto.html?condizione=km0">Km 0</a></li><li><a href="auto.html?condizione=nuovo">Nuovo</a></li><li><a href="auto.html">Parco auto</a></li><li><a href="car-finder.html">Car finder</a></li></ul></div>
+      <div><h2>Contatti</h2><ul><li><a data-cfg="telefono" data-vuoto="Telefono da inserire" href="#"></a></li><li><a data-cfg="email" data-vuoto="Email da inserire" href="#"></a></li><li data-cfg="indirizzo" data-vuoto="Indirizzo da inserire"></li></ul></div>
+      <div><h2>Orari e social</h2><ul><li data-cfg="orari" data-vuoto="Orari da inserire"></li><li><a data-social="facebook" href="#" hidden>Facebook</a></li><li><a data-social="instagram" href="#" hidden>Instagram</a></li><li><a data-social="tiktok" href="#" hidden>TikTok</a></li></ul></div>
+    </div>
+    <div class="piede-legale">
+      <span>© <span id="anno"></span> <span data-cfg="titolare" data-vuoto="Ragione sociale da inserire"></span> · P.IVA <span data-cfg="partitaIva" data-vuoto="da inserire"></span></span>
+      <span>Privacy e cookie: pagine da preparare prima di pubblicare</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/config.js"></script>
+<script src="data/auto.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/elenco.js"></script>
+</body>
+</html>

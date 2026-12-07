@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scheda auto | MP Auto</title>
+  <meta name="description" content="Scheda dell'auto con foto, caratteristiche e prezzo. Chiedi informazioni su WhatsApp.">
+  <link rel="icon" href="img/logo/favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
+  <meta name="theme-color" content="#0A0F1A">
+  <link rel="preload" href="font/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="font/michroma-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/stile.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testata">
+  <div class="contenitore">
+    <a class="logo" href="index.html"><img src="img/logo/mpauto-logo-white.svg" alt="MP Auto" width="268" height="56"></a>
+    <nav class="menu" id="menu" aria-label="Menu principale">
+      <a href="auto.html?condizione=usato">Usato</a>
+      <a href="auto.html?condizione=nuovo">Nuovo</a>
+      <a href="auto.html">Parco auto</a>
+      <a href="car-finder.html">Car finder</a>
+    </nav>
+    <a class="btn btn-blu testata-cta" data-wa="Ciao MP Auto, vorrei prenotare una prova. Mi interessa: ..." href="#">Prenota <span class="lungo">una prova</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="riga riga-1" d="M3 6h18"/><path class="riga riga-2" d="M3 12h18"/><path class="riga riga-3" d="M3 18h18"/></g></svg></button>
+  </div>
+</header>
+
+<main id="contenuto">
+  <div class="pagina-testa"><div class="contenitore">
+    <p class="briciole"><a href="auto.html">Parco auto</a> / <span id="briciola">Scheda</span></p>
+    <p id="sottotitolo"></p>
+  </div></div>
+  <div class="contenitore" id="scheda"></div>
+  <section class="sezione sezione-grigia" id="simili-sezione" hidden>
+    <div class="contenitore"><div class="sezione-testa"><h2>Potrebbero interessarti</h2></div>
+    <div class="griglia-auto" id="simili"></div></div>
+  </section>
+</main>
+
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede-griglia">
+      <div><img src="img/logo/mpauto-logo-white.svg" alt="MP Auto" width="230" height="48"><p>Auto usate, nuove e Km 0.</p></div>
+      <div><h2>Auto</h2><ul><li><a href="auto.html?condizione=usato">Usato</a></li><li><a href="auto.html?condizione=km0">Km 0</a></li><li><a href="auto.html?condizione=nuovo">Nuovo</a></li><li><a href="auto.html">Parco auto</a></li><li><a href="car-finder.html">Car finder</a></li></ul></div>
+      <div><h2>Contatti</h2><ul><li><a data-cfg="telefono" data-vuoto="Telefono da inserire" href="#"></a></li><li><a data-cfg="email" data-vuoto="Email da inserire" href="#"></a></li><li data-cfg="indirizzo" data-vuoto="Indirizzo da inserire"></li></ul></div>
+      <div><h2>Orari e social</h2><ul><li data-cfg="orari" data-vuoto="Orari da inserire"></li><li><a data-social="facebook" href="#" hidden>Facebook</a></li><li><a data-social="instagram" href="#" hidden>Instagram</a></li><li><a data-social="tiktok" href="#" hidden>TikTok</a></li></ul></div>
+    </div>
+    <div class="piede-legale">
+      <span>© <span id="anno"></span> <span data-cfg="titolare" data-vuoto="Ragione sociale da inserire"></span> · P.IVA <span data-cfg="partitaIva" data-vuoto="da inserire"></span></span>
+      <span>Privacy e cookie: pagine da preparare prima di pubblicare</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/config.js"></script>
+<script src="data/auto.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/scheda.js"></script>
+</body>
+</html>

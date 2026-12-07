@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car finder | MP Auto</title>
+  <meta name="description" content="Non trovi l'auto che cerchi? Dicci marca, budget e alimentazione: ti avvisiamo su WhatsApp quando arriva.">
+  <link rel="icon" href="img/logo/favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
+  <meta name="theme-color" content="#0A0F1A">
+  <link rel="preload" href="font/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="font/michroma-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/stile.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testata">
+  <div class="contenitore">
+    <a class="logo" href="index.html"><img src="img/logo/mpauto-logo-white.svg" alt="MP Auto" width="268" height="56"></a>
+    <nav class="menu" id="menu" aria-label="Menu principale">
+      <a href="auto.html?condizione=usato">Usato</a>
+      <a href="auto.html?condizione=nuovo">Nuovo</a>
+      <a href="auto.html">Parco auto</a>
+      <a href="car-finder.html" aria-current="page">Car finder</a>
+    </nav>
+    <a class="btn btn-blu testata-cta" data-wa="Ciao MP Auto, vorrei prenotare una prova. Mi interessa: ..." href="#">Prenota <span class="lungo">una prova</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="riga riga-1" d="M3 6h18"/><path class="riga riga-2" d="M3 12h18"/><path class="riga riga-3" d="M3 18h18"/></g></svg></button>
+  </div>
+</header>
+
+<main id="contenuto">
+  <div class="pagina-testa"><div class="contenitore">
+    <p class="occhiello">Car finder</p>
+    <h1>Dicci che auto cerchi</h1>
+    <p>Compila quello che sai: il messaggio parte su WhatsApp e ti avvisiamo quando arriva l'auto giusta.</p>
+  </div></div>
+  <div class="contenitore finder">
+    <form class="finder-form vetro" id="finder" novalidate>
+      <h2 class="pieno">La tua auto ideale</h2>
+      <fieldset class="scelte pieno"><legend class="etichetta-gruppo">Condizione</legend>
+        <label><input type="radio" name="condizione" value="" checked><span>Indifferente</span></label>
+        <label><input type="radio" name="condizione" value="usato"><span>Usato</span></label>
+        <label><input type="radio" name="condizione" value="km0"><span>Km 0</span></label>
+        <label><input type="radio" name="condizione" value="nuovo"><span>Nuovo</span></label>
+      </fieldset>
+      <div class="campo"><label for="cf-marca">Marca</label><input type="text" id="cf-marca" name="marca" maxlength="40" list="cf-marche" placeholder="es. Fiat" autocomplete="off"><datalist id="cf-marche"></datalist></div>
+      <div class="campo"><label for="cf-modello">Modello</label><input type="text" id="cf-modello" name="modello" maxlength="40" placeholder="es. Panda" autocomplete="off"></div>
+      <div class="campo"><label for="cf-budget">Budget massimo (euro)</label><input type="number" id="cf-budget" name="budget" min="0" step="500" placeholder="es. 15000"></div>
+      <div class="campo"><label for="cf-km">Chilometri massimi</label><input type="number" id="cf-km" name="km" min="0" step="5000" placeholder="es. 80000"></div>
+      <div class="campo"><label for="cf-carburante">Alimentazione</label><select id="cf-carburante" name="carburante">
+        <option value="">Indifferente</option><option>Benzina</option><option>Diesel</option><option>Ibrida</option><option>Elettrica</option><option>GPL</option><option>Metano</option></select></div>
+      <div class="campo"><label for="cf-cambio">Cambio</label><select id="cf-cambio" name="cambio">
+        <option value="">Indifferente</option><option>Manuale</option><option>Automatico</option></select></div>
+      <div class="campo"><label for="cf-tipologia">Tipologia</label><select id="cf-tipologia" name="tipologia"><option value="">Indifferente</option></select></div>
+      <div class="campo"><label for="cf-anno">Immatricolata dal</label><input type="number" id="cf-anno" name="anno" min="1990" max="2030" placeholder="es. 2019"></div>
+      <div class="campo pieno"><label for="cf-note">Altro da sapere</label><textarea id="cf-note" name="note" maxlength="500" placeholder="es. 5 porte, gancio traino, colore chiaro"></textarea></div>
+      <p class="trovate pieno" id="trovate" aria-live="polite"></p>
+      <button class="btn btn-blu pieno" type="submit">Invia la richiesta su WhatsApp</button>
+      <p class="nota-privacy pieno">Il sito non salva niente: i dati vanno solo nel messaggio WhatsApp che invii tu. Informativa privacy in preparazione.</p>
+    </form>
+    <div class="finder-lato">
+      <div class="contatto vetro" id="contatti"><h2>Contatti</h2>
+        <p><a data-cfg="telefono" data-vuoto="Telefono da inserire" href="#"></a></p>
+        <p><a data-cfg="email" data-vuoto="Email da inserire" href="#"></a></p>
+        <a class="btn btn-linea" data-wa href="#">Scrivici su WhatsApp</a></div>
+      <div class="contatto vetro"><h2>Dove siamo</h2><p data-cfg="indirizzo" data-vuoto="Indirizzo da inserire"></p>
+        <p><a id="link-mappa" href="#" hidden target="_blank" rel="noopener">Apri in Google Maps</a></p></div>
+      <div class="contatto vetro"><h2>Orari</h2><p data-cfg="orari" data-vuoto="Orari da inserire"></p></div>
+    </div>
+  </div>
+</main>
+
+<footer class="piede">
+  <div class="contenitore">
+    <div class="piede-griglia">
+      <div><img src="img/logo/mpauto-logo-white.svg" alt="MP Auto" width="230" height="48"><p>Auto usate, nuove e Km 0.</p></div>
+      <div><h2>Auto</h2><ul><li><a href="auto.html?condizione=usato">Usato</a></li><li><a href="auto.html?condizione=km0">Km 0</a></li><li><a href="auto.html?condizione=nuovo">Nuovo</a></li><li><a href="auto.html">Parco auto</a></li><li><a href="car-finder.html">Car finder</a></li></ul></div>
+      <div><h2>Contatti</h2><ul><li><a data-cfg="telefono" data-vuoto="Telefono da inserire" href="#"></a></li><li><a data-cfg="email" data-vuoto="Email da inserire" href="#"></a></li><li data-cfg="indirizzo" data-vuoto="Indirizzo da inserire"></li></ul></div>
+      <div><h2>Orari e social</h2><ul><li data-cfg="orari" data-vuoto="Orari da inserire"></li><li><a data-social="facebook" href="#" hidden>Facebook</a></li><li><a data-social="instagram" href="#" hidden>Instagram</a></li><li><a data-social="tiktok" href="#" hidden>TikTok</a></li></ul></div>
+    </div>
+    <div class="piede-legale">
+      <span>© <span id="anno"></span> <span data-cfg="titolare" data-vuoto="Ragione sociale da inserire"></span> · P.IVA <span data-cfg="partitaIva" data-vuoto="da inserire"></span></span>
+      <span>Privacy e cookie: pagine da preparare prima di pubblicare</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/config.js"></script>
+<script src="data/auto.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/carfinder.js"></script>
+</body>
+</html>
