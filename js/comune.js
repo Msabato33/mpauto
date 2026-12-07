@@ -15,22 +15,55 @@
   const nomeAuto = a => `${a.marca} ${a.modello}`;
   const CONDIZIONE = { usato: "Usato", km0: "Km 0", nuovo: "Nuovo" };
 
-  // Sagome delle tipologie (disegnate a mano, 64x28)
+  // Sagome delle tipologie (disegnate a mano, 96x40, muso a destra, terra a y=35).
+  // alto: contorno dal paraurti posteriore a quello anteriore passando dal tetto (il fondo con i passaruota
+  // lo aggiunge sagoma()); vetri: finestrini; linee: porte, maniglie, fari, barre; ruote: centri delle ruote.
   const SAGOME = {
-    "SUV": ["M4 21V13l4-2 5-6h33l6 6 6 1q2 1 2 3v6Z", [15, 49]],
-    "Berlina": ["M3 21v-6q0-2 5-3l9-1 7-6h16l7 6 10 1q4 1 4 4v5Z", [14, 50]],
-    "City car": ["M8 21v-7q0-2 4-3l6-6h22q4 0 7 4l5 3q4 1 4 4v5Z", [17, 46]],
-    "Station wagon": ["M3 21v-6q0-2 5-3l8-1 6-6h34l4 6q1 2 1 4v6Z", [14, 50]],
-    "Monovolume": ["M5 21v-8L20 4h32q4 0 5 4l2 5q1 1 1 3v5Z", [16, 49]],
-    "Coupé": ["M3 21v-5q0-2 5-3l12-1 10-5h10l12 5 6 1q3 1 3 4v4Z", [14, 50]],
-    "Cabrio": ["M3 21v-5q0-2 5-3h14l4-3 4 3h28q3 1 3 4v4Z", [14, 50]],
-    "Commerciale": ["M3 21V6q0-2 3-2h38l10 6 6 2v9Z", [14, 50]]
+    "SUV": { ruote: [24, 73], r: 6.6, sotto: 29.5,      // ruote grandi e piu' alto da terra
+      alto: "M7 29.5Q5 29.5 5 27V20Q5 17 7 15L9.5 7.5Q10.5 5.5 13 5.5H53Q55.5 5.5 57 7.5L63 15.5L80 17Q88 18 89.5 21.5V27Q89.5 29.5 87 29.5",
+      vetri: "M12.3 14.5L13.7 8.5Q14.1 7.5 15.2 7.5H35V14.5ZM37 7.5H53Q54.6 7.5 55.6 8.9L60 14.5H37Z",
+      linee: "M14 3.3H50M36 15.5V28.5M28 18h3M48 18h3M83.5 19.5l4.5 1.2M5 17.5h3M5 24.5H89.5" },
+    "Berlina": { ruote: [22, 72],
+      alto: "M6 31Q4 31 4 28V22Q4 19.5 7 19L16 18L25 11Q27 9.5 30 9.5H48Q51 9.5 53.5 11.5L60 17L81 18.5Q88 19.5 89.5 23V28Q89.5 31 87 31",
+      vetri: "M24 16.5L28.5 12Q30 11 31.5 11H40V16.5ZM42 11H48Q50.5 11 52 12.5L56.5 16.5H42Z",
+      linee: "M41 17.5V30M33 20h3M50 20h3M84 21l4 1M4.5 21h3" },
+    "City car": { ruote: [26, 64],
+      alto: "M14 31Q12 31 12 28V18Q12 10 15 8.5Q17 7.5 21 7.5H49Q52 7.5 54 10L60 16.5L72 18.5Q78 19.5 79.5 23V28Q79.5 31 77 31",
+      vetri: "M15.5 16V11.5Q15.5 10 17 10H20.5Q22 10 22 11.5V16ZM24 16V10H36V16ZM38 10H48.5Q50.5 10 51.5 11.5L55.5 16H38Z",
+      linee: "M37 17V30M30 19h3M47 19h3M74 20.5l3.5 1M12.5 14.5h2.5M12 25.5H79.5" },
+    "Station wagon": { ruote: [22, 73],
+      alto: "M6 31Q4 31 4 28V20Q4 17.5 6 16L10 12Q11 10.5 13.5 10.5H50Q53 10.5 55 12.5L61 17.5L81 18.5Q88 19.5 89.5 23V28Q89.5 31 87 31",
+      vetri: "M9.5 16.5L12 13Q12.7 12.2 14 12.2H22V16.5ZM24 12.2H38V16.5H24ZM40 12.2H50Q52 12.2 53.2 13.5L57 16.5H40Z",
+      linee: "M12 8.3H49M39 17V30M31 19.5h3M49 19.5h3M84 21l4 1M4.5 18h3" },
+    "Monovolume": { ruote: [22, 70],
+      alto: "M6 31Q4 31 4 28V19Q4 15 6 12L8 9Q9.5 7 12 7H42Q45 7 47 9L58 18L78 19.5Q85 20.5 86.5 24V28Q86.5 31 84 31",
+      vetri: "M8 15L10.3 10.3Q11 9.3 12.5 9.3H18V15ZM20 9.3H32V15H20ZM34 9.3H42.5Q44.5 9.3 46 10.5L53 15H34Z",
+      linee: "M33 16V30M26 18h3M44 18h3M81 21.5l4 1M4.5 17h3" },
+    "Coupé": { ruote: [22, 72],
+      alto: "M6 31Q4 31 4 28V23Q4 20.5 7 20L14 19Q18 18.5 22 15L29 11Q32 9.5 36 9.5H45Q48 9.5 50.5 11.5L57 17L81 18.5Q88 19.5 89.5 23V28Q89.5 31 87 31",
+      vetri: "M24 16.5L30 12.5Q32 11.2 34.5 11.2H38V16.5ZM40 11.2H45Q47.5 11.2 49 12.5L53.5 16.5H40Z",
+      linee: "M39 17.5V30M56 18V30M44 20.5h3M84 21l4 1M5 21.5h3" },
+    "Cabrio": { ruote: [22, 70],
+      alto: "M6 31Q4 31 4 28V23Q4 20.5 7 20L27.5 19L30.5 15.5Q31.5 14.5 33 15L35.5 18H44L50.5 11.5L52 12.2L47.2 18L80 18.8Q87 19.8 88.5 23V28Q88.5 31 86 31",
+      vetri: "",
+      linee: "M38 19V30M55 19V30M42 21.5h3M41 18l1.8-2.8M82 21.5l4 1M5 21.5h3" },
+    "Commerciale": { ruote: [22, 74],
+      alto: "M6 31Q4 31 4 28V6Q4 4 6 4H60Q63 4 65 6L73 15L85 18Q91 19.5 91.5 23V28Q91.5 31 89 31",
+      vetri: "M62 7H63.5Q64.8 7 65.8 8.5L70.5 15H62Z",
+      linee: "M37 6.5V30M59.5 6.5V30M37 9H59.5M53 19h3M64 19h3M86 21l4 1M4.5 22h3M4 25.5H91.5" }
   };
   function sagoma(tipo, cls) {
     const s = SAGOME[tipo] || SAGOME["Berlina"];
-    return `<svg class="${cls || "sagoma"}" viewBox="0 0 64 28" aria-hidden="true" focusable="false">` +
-      `<path d="${s[0]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>` +
-      s[1].map(x => `<circle cx="${x}" cy="21" r="4.5" fill="currentColor"/><circle cx="${x}" cy="21" r="1.6" class="mozzo"/>`).join("") +
+    const [r, f] = s.ruote, R = s.r || 5.8, cy = 34.8 - R, sotto = s.sotto || 31;
+    // fondo: da davanti a dietro, con l'arco dei passaruota sopra ogni ruota
+    const A = R + 1.7, dx = +Math.sqrt(A * A - (sotto - cy) ** 2).toFixed(2);
+    const fondo = `H${f + dx}A${A} ${A} 0 1 0 ${f - dx} ${sotto}H${r + dx}A${A} ${A} 0 1 0 ${r - dx} ${sotto}Z`;
+    return `<svg class="${cls || "sagoma"}" viewBox="0 0 96 38" aria-hidden="true" focusable="false">` +
+      `<g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">` +
+      `<path d="${s.alto}${fondo}" stroke-width="1.7"/>` +
+      (s.vetri ? `<path d="${s.vetri}" stroke-width="1.2"/>` : "") +
+      `<path d="${s.linee}" stroke-width="1.1"/></g>` +
+      s.ruote.map(x => `<circle cx="${x}" cy="${cy}" r="${R}" fill="currentColor"/><circle cx="${x}" cy="${cy}" r="${(R * .41).toFixed(1)}" class="mozzo"/>`).join("") +
       `</svg>`;
   }
 

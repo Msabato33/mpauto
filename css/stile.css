@@ -219,11 +219,65 @@ select:disabled { background: var(--off); color: var(--testo-2); }
 .tipo { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .9rem .5rem .75rem; background: var(--superficie); border: 1px solid var(--bordo); border-radius: var(--r); color: var(--titolo); text-decoration: none; font-size: .92rem; font-weight: 500; transition: border-color var(--t), transform var(--t), box-shadow var(--t); }
 .tipo:hover { border-color: var(--elettrico); transform: translateY(-2px); box-shadow: var(--ombra); }
 .tipo small { color: var(--testo-2); font-size: .78rem; font-family: var(--mono); }
-.sagoma { width: 3.8rem; height: auto; color: var(--titolo); }
+.sagoma { width: 4.6rem; height: auto; color: var(--titolo); }
 .sagoma .mozzo { fill: var(--superficie); }
 .tipo:hover .sagoma { color: var(--link); }
 @media (max-width: 1080px) { .campi { grid-template-columns: 1fr 1fr; } .campi .campo:first-child { grid-column: 1 / -1; } .campi .btn { grid-column: 1 / -1; width: 100%; } .tipi { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 600px) { .campi { grid-template-columns: 1fr; } .tipi { grid-template-columns: repeat(2, 1fr); } .ricerca { padding: 1rem; } }
+/* ---------- Ricerca della home: senza riquadro, fusa nello sfondo (Mario, 2026-12-07) ----------
+   Niente bordi e caselle: campi a riga sottile, schede e pulsante arrotondati, tipologie senza riquadri.
+   Vale solo per .ricerca; i campi delle altre pagine restano come prima. */
+.ricerca.vetro { background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.ricerca { padding: 2.75rem 0 1rem; isolation: isolate; }
+.ricerca::before { content: ""; position: absolute; inset: -2rem 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(50% 46% at 50% 48%, rgba(30, 111, 184, .15), transparent 100%); }
+.ricerca::after { content: ""; position: absolute; left: 6%; right: 6%; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(159, 216, 255, .5) 50%, transparent); }   /* sottile e sfumata ai lati, come le linee del logo */
+.ricerca .schede { justify-content: center; gap: .35rem; border: 0; margin-bottom: 2.25rem; }
+.ricerca .schede button { padding: .45rem 1.15rem; margin: 0; border: 0; border-radius: 999px; color: var(--testo-2); letter-spacing: .02em; transition: color var(--t), background var(--t); }
+.ricerca .schede button:hover:not([aria-selected="true"]) { color: #fff; background: rgba(255, 255, 255, .06); }
+.ricerca .schede button[aria-selected="true"] { color: var(--navy); background: #fff; font-weight: 600; }
+.ricerca .schede button:focus-visible { outline: 2px solid var(--celeste-luce); outline-offset: 2px; }
+.ricerca .campi { gap: 1.75rem; align-items: end; }
+.ricerca .campo { gap: .1rem; }
+.ricerca .campo label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--testo-2); }
+.ricerca select, .ricerca input[type="search"] { height: 2.9rem; padding: 0 1.6rem 0 0; border: 0; border-bottom: 1px solid var(--bordo-campo); border-radius: 0; background-color: transparent; color: #fff; font-size: 1.02rem; }
+.ricerca select { appearance: none; -webkit-appearance: none; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23A3B1C6' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right .15rem center / .75rem; }
+.ricerca select option { background: #0A0F1A; color: #fff; }
+.ricerca input::placeholder { color: rgba(163, 177, 198, .75); }
+.ricerca select:hover, .ricerca input:hover { border-color: var(--celeste-luce); }
+.ricerca select:focus, .ricerca input:focus { border-color: var(--celeste-luce); box-shadow: 0 1px 0 0 var(--celeste-luce); }
+.ricerca select:disabled { background-color: transparent; opacity: .5; cursor: not-allowed; }
+.ricerca .campi .btn { height: 3rem; padding: 0 2.1rem; border-radius: 999px; background: #fff; color: var(--navy); }
+.ricerca .campi .btn:hover { background: var(--celeste-luce); transform: translateY(-1px); }
+.ricerca .tipi-titolo { margin: 3.25rem 0 1.1rem; text-align: center; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--testo-2); }
+.ricerca .tipi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem 2.5rem; max-width: 64rem; margin-inline: auto; }
+.ricerca .tipo { padding: .5rem .25rem; background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--testo); }
+.ricerca .tipo:hover { transform: translateY(-3px); box-shadow: none; color: #fff; }
+.ricerca .tipo .sagoma { width: 4.6rem; color: rgba(226, 233, 243, .72); transition: color var(--t), filter var(--t); }
+.ricerca .tipo:hover .sagoma, .ricerca .tipo:focus-visible .sagoma { color: var(--celeste-luce); filter: drop-shadow(0 0 10px rgba(159, 216, 255, .45)); }
+.ricerca .tipo small { opacity: .75; }
+/* auto 3D: al passaggio del mouse l'auto si gira appena in prospettiva (sempre uguale, non segue il mouse)
+   e dietro compare un vetro smerigliato con i bordi sfumati */
+.ricerca .tipo-fig { position: relative; display: block; width: 100%; max-width: 15rem; margin-bottom: .35rem; isolation: isolate;
+  perspective: 700px; }
+.ricerca .tipo-fig img { position: relative; display: block; width: 100%; height: auto; transform-origin: 50% 70%;
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1), filter .6s ease; }
+.ricerca .tipo-fig::before { content: ""; position: absolute; z-index: -1; inset: -14% -10% -6%; border-radius: 1.6rem;
+  background: radial-gradient(60% 55% at 50% 58%, rgba(159, 216, 255, .30), rgba(159, 216, 255, .10) 60%, transparent 78%),
+    linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .04));
+  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-mask: radial-gradient(closest-side, #000 62%, transparent); mask: radial-gradient(closest-side, #000 62%, transparent);
+  opacity: 0; scale: .9; transition: opacity .5s ease, scale .6s cubic-bezier(.22, 1, .36, 1); }
+.ricerca .tipo:hover .tipo-fig::before, .ricerca .tipo:focus-visible .tipo-fig::before { opacity: 1; scale: 1; }
+.ricerca .tipo:hover .tipo-fig img, .ricerca .tipo:focus-visible .tipo-fig img {
+  transform: rotateY(-10deg) rotateX(4deg) translateZ(36px) translateY(-4px);
+  filter: drop-shadow(0 18px 14px rgba(0, 0, 0, .5)) drop-shadow(0 0 16px rgba(159, 216, 255, .25)); }
+.ricerca .tipo span:not(.tipo-fig) { font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { .ricerca .tipo-fig::before, .ricerca .tipo-fig img { transition: none; } .ricerca .tipo:hover .tipo-fig img { transform: none; } }
+@media (max-width: 1080px) { .ricerca .campi { gap: 1.4rem 1.75rem; } .ricerca .campi .btn { grid-column: auto; width: 100%; } }
+@media (max-width: 600px) { .ricerca { padding: 2.25rem 0 .5rem; } .ricerca .schede { justify-content: flex-start; } .ricerca .tipi { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 1rem; } }
 
 /* ---------- Sezioni ---------- */
 .sezione { padding: 5.5rem 0; }

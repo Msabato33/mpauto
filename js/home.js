@@ -34,12 +34,19 @@
     $("#r-prezzo").innerHTML = html;
   }
 
+  // Immagine per tipologia: auto 3D (CC0) fotografate tutte uguali, vedi tipi_3d.py
+  const IMG_TIPO = { "SUV": "suv", "Berlina": "berlina", "City car": "city-car", "Station wagon": "station-wagon",
+    "Monovolume": "monovolume", "Coupé": "coupe", "Cabrio": "cabrio", "Commerciale": "commerciale" };
+
   function tipi() {
     const conta = contaPer(perCondizione(), "tipologia");
     $("#tipi").innerHTML = Object.keys(window.MP.SAGOME).map(t => {
       const q = new URLSearchParams({ tipologia: t });
       if (condizione) q.set("condizione", condizione);
-      return `<a class="tipo" href="auto.html?${q}">${sagoma(t)}<span>${esc(t)}</span><small>${conta[t] || 0} auto</small></a>`;
+      const fig = IMG_TIPO[t]
+        ? `<span class="tipo-fig"><img src="img/tipi/${IMG_TIPO[t]}.webp" alt="" width="320" height="150" loading="lazy" decoding="async"></span>`
+        : sagoma(t);
+      return `<a class="tipo" href="auto.html?${q}">${fig}<span>${esc(t)}</span><small>${conta[t] || 0} auto</small></a>`;
     }).join("");
   }
 
