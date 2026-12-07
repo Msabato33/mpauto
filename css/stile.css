@@ -117,12 +117,12 @@ html.js:has(.apertura) .testata { position: fixed; top: 0; left: 0; right: 0; tr
 html.js:has(.apertura) .testata.visibile, html.js:has(.apertura) .testata:focus-within { transform: none; opacity: 1; }
 html.js:has(.apertura) .hero.apertura { min-height: 100svh; }
 /* Comparsa all'apertura della pagina */
-@keyframes testata-entra { from { opacity: 0; transform: translateY(-6px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
-.testata .logo, .testata-cta, .menu-btn { animation: testata-entra .8s var(--morbido) both; }
+@keyframes testata-entra { from { opacity: 0; transform: translateY(-6px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }   /* "backwards": finita l animazione non resta un filtro blur(0) che sgrana il logo */
+.testata .logo, .testata-cta, .menu-btn { animation: testata-entra .8s var(--morbido) backwards; }
 .testata .logo { animation-delay: .05s; }
 .testata-cta, .menu-btn { animation-delay: .45s; }
 @media (min-width: 961px) {
-  .menu a { animation: testata-entra .8s var(--morbido) both; }
+  .menu a { animation: testata-entra .8s var(--morbido) backwards; }
   .menu a:nth-child(1) { animation-delay: .15s; } .menu a:nth-child(2) { animation-delay: .22s; }
   .menu a:nth-child(3) { animation-delay: .29s; } .menu a:nth-child(4) { animation-delay: .36s; }
 }
@@ -136,7 +136,7 @@ html.js:has(.apertura) .hero.apertura { min-height: 100svh; }
   .menu.aperto { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease, transform .5s var(--morbido), visibility 0s; }
   .menu a { padding: .85rem .5rem; border-bottom: 1px solid rgba(255, 255, 255, .08); border-radius: 0; }
   .menu a::after { left: .5rem; right: auto; width: 2rem; bottom: .55rem; transform-origin: left; }
-  .menu.aperto a { animation: testata-entra .6s var(--morbido) both; }
+  .menu.aperto a { animation: testata-entra .6s var(--morbido) backwards; }
   .menu.aperto a:nth-child(2) { animation-delay: .06s; } .menu.aperto a:nth-child(3) { animation-delay: .12s; } .menu.aperto a:nth-child(4) { animation-delay: .18s; }
 }
 @media (max-width: 420px) { .testata-cta .lungo { display: none; } }
