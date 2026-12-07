@@ -419,7 +419,7 @@ select:disabled { background: var(--off); color: var(--testo-2); }
 }
 .apertura-centro { display: flex; flex-direction: column; align-items: center; }
 .apertura .occhiello { justify-content: center; }
-.apertura .occhiello::after { content: ""; width: 1.6rem; height: 2px; background: var(--celeste-luce); }
+.apertura .occhiello::before { display: none; }   /* senza le due lineette ai lati (Mario, 2026-12-07) */
 /* Logo dell'apertura: superficie lucida (sfumatura cromata), spessore 3D con ombre a strati nei blu,
    leggermente inclinato all'indietro, riflesso tenue sotto (Chrome, Edge, Safari; altrove niente riflesso).
    Entrata: il logo arriva coricato e si raddrizza mentre le lettere arrivano dai lati e si uniscono. */
