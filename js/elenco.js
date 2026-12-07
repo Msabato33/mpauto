@@ -81,7 +81,7 @@
     const q = new URLSearchParams();
     Object.entries(f).forEach(([k, v]) => { if (v && !(k === "ordina" && v === "recenti")) q.set(k, v); });
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
-    window.MP.segnaMenu();
+    if (window.MP.segnaMenu) window.MP.segnaMenu();     // controllo: con un comune.js vecchio in cache non si blocca l'elenco
   }
 
   function daIndirizzo() {
