@@ -22,12 +22,13 @@
   <div class="contenitore">
     <a class="logo" href="index.html"><img src="img/logo/mpauto-logo-white.svg" alt="MP Auto" width="268" height="56"></a>
     <nav class="menu" id="menu" aria-label="Menu principale">
-      <a href="auto.html?condizione=usato">Usato</a>
       <a href="auto.html?condizione=nuovo">Nuovo</a>
+      <a href="auto.html?condizione=usato">Usato</a>
       <a href="auto.html">Parco auto</a>
-      <a href="car-finder.html">Car finder</a>
+      <a href="index.html#chi-siamo">Chi siamo</a>
+      <a href="car-finder.html#contatti">Contatti</a>
     </nav>
-    <a class="btn btn-blu testata-cta" data-wa="Ciao MP Auto, vorrei prenotare una prova. Mi interessa: ..." href="#">Prenota <span class="lungo">una prova</span></a>
+    <a class="btn btn-blu testata-cta" href="car-finder.html">Troviamo l'auto <span class="lungo">perfetta per te</span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="riga riga-1" d="M3 6h18"/><path class="riga riga-2" d="M3 12h18"/><path class="riga riga-3" d="M3 18h18"/></g></svg></button>
   </div>
 </header>
@@ -162,21 +163,22 @@
   <!-- /APERTURA -->
 
   <div class="velo">
-  <div class="contenitore">
-    <form class="ricerca vetro" id="ricerca" action="auto.html" method="get" role="search" aria-label="Cerca un'auto" data-entra style="--i:5">
-      <div class="schede" role="tablist" aria-label="Condizione">
-        <button type="button" role="tab" aria-selected="true" data-cond="">Tutte</button>
-        <button type="button" role="tab" aria-selected="false" data-cond="usato">Usato</button>
-        <button type="button" role="tab" aria-selected="false" data-cond="km0">Km 0</button>
-        <button type="button" role="tab" aria-selected="false" data-cond="nuovo">Nuovo</button>
+  <div class="contenitore contenitore-pieno">
+    <form class="ricerca vetro" id="ricerca" action="auto.html" method="get" role="search" aria-labelledby="ricerca-titolo" data-entra style="--i:5">
+      <h2 class="ricerca-titolo" id="ricerca-titolo">Cerca la tua <em>auto</em></h2>
+      <!-- B: barra unica a pillola -->
+      <div class="pillola">
+        <div class="seg seg-q"><label for="r-q">Cerca</label><input type="search" id="r-q" name="q" placeholder="Panda, ibrida, automatico…"></div>
+        <div class="seg"><label for="r-marca">Marca</label><select id="r-marca" name="marca"><option value="">Qualsiasi</option></select></div>
+        <div class="seg"><label for="r-modello">Modello</label><select id="r-modello" name="modello" disabled><option value="">Prima la marca</option></select></div>
+        <button class="pillola-vai" type="submit" aria-label="Cerca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Cerca</span></button>
       </div>
-      <input type="hidden" name="condizione" id="r-condizione" value="">
-      <div class="campi">
-        <div class="campo"><label for="r-q">Cerca</label><input type="search" id="r-q" name="q" placeholder="es. Panda, ibrida, automatico"></div>
-        <div class="campo"><label for="r-marca">Marca</label><select id="r-marca" name="marca"><option value="">Qualsiasi marca</option></select></div>
-        <div class="campo"><label for="r-modello">Modello</label><select id="r-modello" name="modello" disabled><option value="">Scegli prima la marca</option></select></div>
-        <div class="campo"><label for="r-prezzo">Prezzo massimo</label><select id="r-prezzo" name="prezzoMax"><option value="">Qualsiasi prezzo</option></select></div>
-        <button class="btn btn-blu" type="submit">Cerca</button>
+      <!-- C: budget con cursore -->
+      <div class="budget">
+        <div class="budget-testa"><label for="r-budget">Quanto vuoi spendere?</label><output id="r-budget-val" for="r-budget">Qualsiasi prezzo</output></div>
+        <input type="range" id="r-budget" min="0" max="0" step="500" value="0">
+        <input type="hidden" name="prezzoMax" id="r-prezzo" value="">
+        <div class="budget-info"><button type="submit" class="budget-chip" id="r-budget-n">– auto</button></div>
       </div>
       <p class="tipi-titolo">Cerca per tipologia</p>
       <div class="tipi" id="tipi"></div>
@@ -194,7 +196,7 @@
   </section>
   </div>
 
-  <section class="sezione sezione-off" style="background-color:var(--off)">
+  <section class="sezione sezione-off" id="chi-siamo" style="background-color:var(--off)">
     <div class="contenitore">
       <div class="sezione-testa" data-entra><div><p class="occhiello">Perché noi</p><h2>Perché scegliere MP Auto</h2></div></div>
       <div class="vantaggi">
@@ -231,10 +233,10 @@
 
   <section class="cta-finale">
     <div class="contenitore">
-      <div data-entra><h2>Hai visto un'auto che ti piace?</h2><p>Prenota una prova. Se non la trovi, usa il car finder: ci dici cosa cerchi e ti avvisiamo noi.</p></div>
+      <div data-entra><h2>Hai visto un'auto che ti piace?</h2><p>Prenota una prova. Se non la trovi, la cerchiamo noi: ci dici cosa cerchi e ti avvisiamo quando arriva.</p></div>
       <div class="azioni" data-entra style="--i:1">
         <a class="btn btn-elettrico" data-wa="Ciao MP Auto, vorrei prenotare una prova. Mi interessa: ..." href="#">Prenota ora</a>
-        <a class="btn btn-linea" href="car-finder.html">Car finder</a>
+        <a class="btn btn-linea" href="car-finder.html">Cerchiamo noi la tua auto</a>
       </div>
     </div>
   </section>
@@ -244,7 +246,7 @@
   <div class="contenitore">
     <div class="piede-griglia">
       <div><img src="img/logo/mpauto-logo-white.svg" alt="MP Auto" width="230" height="48"><p>Auto usate, nuove e Km 0.</p></div>
-      <div><h2>Auto</h2><ul><li><a href="auto.html?condizione=usato">Usato</a></li><li><a href="auto.html?condizione=km0">Km 0</a></li><li><a href="auto.html?condizione=nuovo">Nuovo</a></li><li><a href="auto.html">Parco auto</a></li><li><a href="car-finder.html">Car finder</a></li></ul></div>
+      <div><h2>Auto</h2><ul><li><a href="auto.html?condizione=usato">Usato</a></li><li><a href="auto.html?condizione=km0">Km 0</a></li><li><a href="auto.html?condizione=nuovo">Nuovo</a></li><li><a href="auto.html">Parco auto</a></li><li><a href="car-finder.html">Cerchiamo noi la tua auto</a></li></ul></div>
       <div><h2>Contatti</h2><ul><li><a data-cfg="telefono" data-vuoto="Telefono da inserire" href="#"></a></li><li><a data-cfg="email" data-vuoto="Email da inserire" href="#"></a></li><li data-cfg="indirizzo" data-vuoto="Indirizzo da inserire"></li></ul></div>
       <div><h2>Orari e social</h2><ul><li data-cfg="orari" data-vuoto="Orari da inserire"></li><li><a data-social="facebook" href="#" hidden>Facebook</a></li><li><a data-social="instagram" href="#" hidden>Instagram</a></li><li><a data-social="tiktok" href="#" hidden>TikTok</a></li></ul></div>
     </div>

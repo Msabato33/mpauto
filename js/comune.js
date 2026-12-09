@@ -137,7 +137,7 @@
     document.body.prepend(d);
   }
 
-  // Voce attiva della barra in alto, calcolata dall'indirizzo: Usato / Nuovo / Parco auto / Car finder.
+  // Voce attiva della barra in alto, calcolata dall'indirizzo: Nuovo / Usato / Parco auto.
   // La richiama anche elenco.js quando i filtri cambiano l'indirizzo.
   function segnaMenu() {
     const pagina = location.pathname.split("/").pop() || "index.html";

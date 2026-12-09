@@ -3,9 +3,8 @@
   "use strict";
   const { AUTO, esc, euro, sagoma, card } = window.MP;
   const $ = s => document.querySelector(s);
-  let condizione = "";
 
-  const perCondizione = () => AUTO.filter(a => !condizione || a.condizione === condizione);
+  const perCondizione = () => AUTO; // ricerca generale: la condizione si sceglie dopo, nel parco auto
   const contaPer = (lista, campo) => lista.reduce((m, a) => (m[a[campo]] = (m[a[campo]] || 0) + 1, m), {});
   const ordinaIt = (a, b) => a.localeCompare(b, "it");
 
@@ -20,21 +19,36 @@
 
   function opzioniModello() {
     const marca = $("#r-marca").value, sel = $("#r-modello");
-    if (!marca) { sel.innerHTML = '<option value="">Scegli prima la marca</option>'; sel.disabled = true; return; }
+    if (!marca) { sel.innerHTML = '<option value="">Prima la marca</option>'; sel.disabled = true; return; }
     const conta = contaPer(perCondizione().filter(a => a.marca === marca), "modello");
     sel.innerHTML = '<option value="">Tutti i modelli</option>' +
       Object.keys(conta).sort(ordinaIt).map(m => `<option value="${esc(m)}">${esc(m)} (${conta[m]})</option>`).join("");
     sel.disabled = false;
   }
 
+  // Budget: cursore da prezzo minimo a massimo (arrotondati a 500 €); in fondo a destra = qualsiasi prezzo
   function opzioniPrezzo() {
-    const max = Math.max(...AUTO.map(a => a.prezzo), 0);
-    let html = '<option value="">Qualsiasi prezzo</option>';
-    for (let p = 5000; p < max + 5000; p += 5000) html += `<option value="${p}">fino a ${euro(p)}</option>`;
-    $("#r-prezzo").innerHTML = html;
+    const prezzi = AUTO.map(a => a.prezzo).filter(p => p > 0);
+    const r = $("#r-budget");
+    if (!prezzi.length) { r.closest(".budget").hidden = true; return; }
+    r.min = Math.floor(Math.min(...prezzi) / 500) * 500;
+    r.max = Math.ceil(Math.max(...prezzi) / 500) * 500;
+    r.value = r.max;
+    budget();
   }
 
-  // Immagine per tipologia: auto 3D (CC0) fotografate tutte uguali, vedi tipi_3d.py
+  // Conta le auto che stanno nel budget, tenendo conto di marca e modello scelti
+  function budget() {
+    const r = $("#r-budget"), v = +r.value, tutto = v >= +r.max;
+    const marca = $("#r-marca").value, modello = $("#r-modello").value;
+    const lista = AUTO.filter(a => (!marca || a.marca === marca) && (!modello || a.modello === modello) && (tutto || a.prezzo <= v));
+    $("#r-prezzo").value = tutto ? "" : v;
+    $("#r-budget-val").textContent = tutto ? "Qualsiasi prezzo" : "fino a " + euro(v);
+    $("#r-budget-n").textContent = lista.length === 1 ? "1 auto in questo budget" : `${lista.length} auto in questo budget`;
+    r.style.setProperty("--pieno", ((v - r.min) / ((r.max - r.min) || 1) * 100) + "%");
+  }
+
+  // Immagine per tipologia: auto 3D (CC0) fotografate tutte uguali, rese una volta e salvate in img/tipi
   const IMG_TIPO = { "SUV": "suv", "Berlina": "berlina", "City car": "city-car", "Station wagon": "station-wagon",
     "Monovolume": "monovolume", "Coupé": "coupe", "Cabrio": "cabrio", "Commerciale": "commerciale" };
 
@@ -42,7 +56,6 @@
     const conta = contaPer(perCondizione(), "tipologia");
     $("#tipi").innerHTML = Object.keys(window.MP.SAGOME).map(t => {
       const q = new URLSearchParams({ tipologia: t });
-      if (condizione) q.set("condizione", condizione);
       const fig = IMG_TIPO[t]
         ? `<span class="tipo-fig"><img src="img/tipi/${IMG_TIPO[t]}.webp" alt="" width="320" height="150" loading="lazy" decoding="async"></span>`
         : sagoma(t);
@@ -67,15 +80,6 @@
     $("#evidenza").innerHTML = lista.slice(0, 8).map(card).join("");
   }
 
-  function schede() {
-    document.querySelectorAll(".schede button").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".schede button").forEach(x => x.setAttribute("aria-selected", String(x === b)));
-      condizione = b.dataset.cond;
-      $("#r-condizione").value = condizione;
-      opzioniMarca();
-      tipi();
-    }));
-  }
 
   // Invio: nell'indirizzo solo i campi compilati
   $("#ricerca").addEventListener("submit", e => {
@@ -84,7 +88,19 @@
     new FormData(e.target).forEach((v, k) => { if (v) q.set(k, v); });
     location.href = "auto.html" + (q.toString() ? "?" + q : "");
   });
-  $("#r-marca").addEventListener("change", opzioniModello);
+  // Campo scelto: la riga lucida resta accesa; alla scelta passa un riflesso di luce sul campo
+  function segna(campo, lampo) {
+    const seg = campo.closest(".seg");
+    seg.classList.toggle("scelto", !!campo.value);
+    if (lampo && campo.value) { seg.classList.remove("lampo"); void seg.offsetWidth; seg.classList.add("lampo"); }
+  }
+  document.querySelectorAll(".pillola .seg").forEach(s => s.addEventListener("animationend", () => s.classList.remove("lampo")));
 
-  schede(); opzioniPrezzo(); opzioniMarca(); tipi(); numeri(); evidenza();
+  $("#r-marca").addEventListener("change", () => { opzioniModello(); budget(); segna($("#r-marca"), true); segna($("#r-modello")); });
+  $("#r-modello").addEventListener("change", () => { budget(); segna($("#r-modello"), true); });
+  $("#r-q").addEventListener("input", () => segna($("#r-q")));
+  $("#r-q").addEventListener("change", () => segna($("#r-q"), true));
+  $("#r-budget").addEventListener("input", budget);
+
+  opzioniPrezzo(); opzioniMarca(); tipi(); numeri(); evidenza();
 })();
