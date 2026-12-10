@@ -132,7 +132,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
   .testata.scorre .logo img { height: 46px; }
   .menu { gap: .35rem; }
   .menu a { font-size: 1.08rem; padding: .65rem 1.15rem; letter-spacing: .01em; transition: color .45s ease, text-shadow .45s ease, opacity .4s ease, filter .4s ease; }
-  .menu:has(a:hover, a:focus-visible) a:not(:hover):not(:focus-visible) { opacity: .35; filter: blur(.4px); }
+  .menu:hover a:not(:hover) { opacity: .35; filter: blur(.4px); }
+  .menu:has(a:focus-visible) a:not(:focus-visible) { opacity: .35; filter: blur(.4px); } /* regola a parte: i browser vecchi che non conoscono :has() scartano solo questa */
   .testata .testata-cta { display: inline-block; font-size: .98rem; font-weight: 600; line-height: 1; letter-spacing: .01em; white-space: nowrap; padding: 1rem 1.45rem; border-radius: .5rem; transform-origin: center;
     transition: background .45s ease, color .45s ease, transform .5s var(--morbido), box-shadow .5s ease; }
   .testata .testata-cta:hover, .testata .testata-cta:focus-visible { transform: scale(1.08); box-shadow: 0 16px 34px -14px rgba(159, 216, 255, .75); }
@@ -153,12 +154,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .menu-btn[aria-expanded="true"] .riga-2 { opacity: 0; transform: scaleX(.2); }
 .menu-btn[aria-expanded="true"] .riga-3 { transform: translateY(-6px) rotate(-45deg); }
 /* Home: la barra non c'e' sull'apertura (piu spazio al logo) e scende quando si va giu.
-   Solo se il JavaScript parte (.js) e il browser conosce :has(); altrimenti resta normale.
+   Solo se il JavaScript parte: la pagina mette .con-apertura su <html> (non :has(), che Edge e Safari vecchi non conoscono).
    Compare anche se ci si arriva col tasto Tab (focus-within). */
-html.js:has(.apertura) .testata { position: fixed; top: 0; left: 0; right: 0; transform: translateY(-105%); opacity: 0;
+html.js.con-apertura .testata { position: fixed; top: 0; left: 0; right: 0; transform: translateY(-105%); opacity: 0;
   transition: transform .7s var(--morbido), opacity .5s ease, background .5s ease, box-shadow .5s ease; }
-html.js:has(.apertura) .testata.visibile, html.js:has(.apertura) .testata:focus-within { transform: none; opacity: 1; }
-html.js:has(.apertura) .hero.apertura { min-height: 100svh; }
+html.js.con-apertura .testata.visibile, html.js.con-apertura .testata:focus-within { transform: none; opacity: 1; }
+html.js.con-apertura .hero.apertura { min-height: 100vh; min-height: 100svh; }
 /* Comparsa all'apertura della pagina */
 @keyframes testata-entra { from { opacity: 0; transform: translateY(-6px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }   /* "backwards": finita l animazione non resta un filtro blur(0) che sgrana il logo */
 .testata .logo, .testata-cta, .menu-btn { animation: testata-entra .8s var(--morbido) backwards; }
